@@ -20,6 +20,10 @@
   </script>
   -->
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --navy: #0f1035;
@@ -108,7 +112,14 @@
       border-bottom: 1px solid rgba(255,255,255,.06);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-    .logo { font-size: var(--fs-label); font-weight: 700; color: var(--white); letter-spacing: 0.04em; }
+    /* Logo: same wordmark as activate-labs.com */
+    .wordmark { display: inline-flex; align-items: center; color: var(--white); font-family: Gotham, Montserrat, "Segoe UI", sans-serif; font-weight: 400; font-size: 1.15rem; letter-spacing: 0.4em; line-height: 1; }
+    .wordmark .glyph {
+      display: inline-block; height: 1.25em; aspect-ratio: 220 / 640; margin-right: 0.4em; background: var(--white);
+      -webkit-mask: var(--glyph) center / contain no-repeat;
+      mask: var(--glyph) center / contain no-repeat;
+    }
+    :root { --glyph: url("data:image/png;base64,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"); }
     .nav .btn { padding: 10px 22px; }
 
     /* Hero */
@@ -222,28 +233,6 @@
     .team-card > p { color: var(--muted); margin-bottom: 20px; }
     .team-card.partner > p { color: rgba(255,255,255,.7); }
 
-    /* FAQ */
-    .faq { background: var(--lavender); }
-    .faq-list { display: grid; gap: 14px; max-width: 820px; }
-    details {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: 0 6px 20px rgba(15,16,53,.05);
-    }
-    summary {
-      cursor: pointer; list-style: none; font-weight: 700;
-      display: flex; justify-content: space-between; gap: 16px; align-items: center;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+"; font-size: var(--fs-label); line-height: 1;
-      background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
-      transition: transform .2s ease;
-    }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { color: var(--muted); margin-top: 12px; }
-
     /* Booking */
     .book { background: var(--navy); color: var(--white); text-align: center; }
     .book .lead { color: rgba(255,255,255,.75); margin-left: auto; margin-right: auto; }
@@ -311,7 +300,7 @@
 
   <header>
     <div class="wrap nav">
-      <a href="#top" class="logo">ACTIVATE</a>
+      <a href="#top" class="wordmark" aria-label="Activate home"><span>ACT</span><i class="glyph" aria-hidden="true"></i><span>VATE</span></a>
       <a href="#book" class="btn btn-primary">Book a Strategy Call</a>
     </div>
   </header>
@@ -497,46 +486,6 @@
         <h2>Don't just take our word for it</h2>
       </div>
       <div class="t-grid" id="testimonials-more"></div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq" style="background:var(--white)">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2>Questions, answered</h2>
-      </div>
-      <div class="faq-list">
-        <details class="reveal">
-          <summary>What happens after the free month?</summary>
-          <p>We check in with you before the month ends. If you'd like to continue, your first invoice goes out then. If not, we wrap up and part ways, nothing owed.</p>
-        </details>
-        <details class="reveal">
-          <summary>Why don't you publish prices?</summary>
-          <p>Every client needs something different. After your Strategy Call, we send a proposal priced to the hours, coverage, and skills you actually need, so you never pay for support you don't use.</p>
-        </details>
-        <details class="reveal">
-          <summary>What does my Executive Partner do?</summary>
-          <p>Your Executive Partner manages the relationship with your assistant, checks in with you regularly, and steps in as backup whenever it's needed.</p>
-        </details>
-        <details class="reveal">
-          <summary>What happens if my assistant leaves?</summary>
-          <p>Your Executive Partner already knows your workflow, so your support keeps going while we match you with a new assistant.</p>
-        </details>
-        <details class="reveal">
-          <summary>How do your assistants use AI?</summary>
-          <p>Our assistants use tools like ChatGPT, Claude, Gemini, and Zapier to draft, research, and automate faster, so more gets done in the hours you have.</p>
-        </details>
-        <details class="reveal">
-          <summary>What hours will my assistant work?</summary>
-          <p>Your assistant works the business hours agreed in your proposal, in your time zone.</p>
-        </details>
-        <details class="reveal">
-          <summary>Can I change my support later?</summary>
-          <p>Yes. You can move between part-time and full-time support, or add support for your team, as your needs change.</p>
-        </details>
-      </div>
     </div>
   </section>
 
